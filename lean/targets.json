@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-104800-DCDC-TelveenusCubicPermutationAndCompletePermutationCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bff4ea7d85a90be5a5157582bc08cecef44820dff741a29cf3d0ec2d06b3c83d",
+      "source": {
+        "revision": "bd4d0b5c5aa654c31341e173bd7a79c632438b84",
+        "path": "README.md",
+        "sha256": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231",
+        "authors": [
+          "A. Telveenus"
+        ],
+        "locator": "Section 4, printed page 8, the paragraph labeled Open Question in arXiv version 2.",
+        "prior_credit": "A. Telveenus posed the question in the paper. ElonSG authored Trureturing proposal issue 44463. Loning consolidated the Lean count proofs in Trureturing. The two prior-solution references identify the separate declarations for the permutation and complete permutation counts."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every modulus in the stated range, prove the two total count formulas.\n\n$$\n\\begin{aligned}\nN_{\\mathrm{perm}}(n) &= K^3(\\eta K-1)\\prod_i q_i(q_i-1),\\\\\nN_{\\mathrm{complete}}(n) &= K^3(K-1)\\prod_i q_i(q_i-2).\n\\end{aligned}\n$$",
+          "title": "Telveenus’s cubic permutation and complete permutation polynomial counts",
+          "value": "The two formulas give exact totals across the full range of moduli in the question, including composite moduli and the ramified primes. They count formal cubics and include every admissible constant term."
+        },
+        "zh": {
+          "statement": "证明在所述范围内，对每个模数，下列两个总数公式均成立。\n\n$$\n\\begin{aligned}\nN_{\\mathrm{perm}}(n) &= K^3(\\eta K-1)\\prod_i q_i(q_i-1),\\\\\nN_{\\mathrm{complete}}(n) &= K^3(K-1)\\prod_i q_i(q_i-2).\n\\end{aligned}\n$$",
+          "title": "Telveenus 的三次置换多项式与完全置换多项式的计数",
+          "value": "两个公式给出了原问题全部模数范围内的精确总数，涵盖合数模数以及分歧素数的情形。计数以形式三次多项式为对象，并计入每个符合条件的常数项。"
+        }
+      }
+    }
+  }
 }

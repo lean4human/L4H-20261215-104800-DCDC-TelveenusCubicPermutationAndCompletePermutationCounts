@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bff4ea7d85a90be5a5157582bc08cecef44820dff741a29cf3d0ec2d06b3c83d",
-      "source": {
-        "revision": "bd4d0b5c5aa654c31341e173bd7a79c632438b84",
-        "path": "README.md",
-        "sha256": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231",
-        "authors": [
-          "A. Telveenus"
-        ],
-        "locator": "Section 4, printed page 8, the paragraph labeled Open Question in arXiv version 2.",
-        "prior_credit": "A. Telveenus posed the question in the paper. ElonSG authored Trureturing proposal issue 44463. Loning consolidated the Lean count proofs in Trureturing. The two prior-solution references identify the separate declarations for the permutation and complete permutation counts."
-      },
       "reading": {
         "en": {
           "statement": "For every modulus in the stated range, prove the two total count formulas.\n\n$$\n\\begin{aligned}\nN_{\\mathrm{perm}}(n) &= K^3(\\eta K-1)\\prod_i q_i(q_i-1),\\\\\nN_{\\mathrm{complete}}(n) &= K^3(K-1)\\prod_i q_i(q_i-2).\n\\end{aligned}\n$$",
@@ -35,7 +23,43 @@
           "title": "Telveenus 的三次置换多项式与完全置换多项式的计数",
           "value": "两个公式给出了原问题全部模数范围内的精确总数，涵盖合数模数以及分歧素数的情形。计数以形式三次多项式为对象，并计入每个符合条件的常数项。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 2 is excluded by the paper’s range. At any allowed even modulus the complete weight at 2 is zero. With K = 1, neither 2 nor 3 divides n and both exact-cubic counts vanish.",
+        "correspondence": {
+          "conclusion": "The ordinary count is K³(ηK−1)∏ᵢ qᵢ(qᵢ−1), with η = 2 when 3 divides n and 1 otherwise. The complete count is K³(K−1)∏ᵢ qᵢ(qᵢ−2). The Lean target requires both equalities at every allowed n.",
+          "correspondence": "README.md gives the English source statement and assumptions. The English and Chinese formulas in the publication request and administrative content agree, including the degree restriction, all constant terms, both bijectivity criteria and the residue field multiplicities. The submitted Lean text equals the frozen file, its SHA-256 agrees with the registered digest, and the source revision in review-context.json agrees with the pinned URLs.",
+          "definitions": "The scalar and t coordinates of QuadraticAlgebra over ZMod n have product (w,a)(v,b) = (wv−3ab,wb+av). In the paper t = i+j+k and t² = −3 by cancellation of the quaternion cross terms. For f = AX³ + BX² + CX + D, natural degree three holds exactly when A ≠ 0. The polynomial subtype counts distinct formal polynomials by their coefficient tuples. Each D contributes independently since adding a constant translates both evaluated maps. Each distinct prime p contributes one residue field of size p at 2 or 3. For p > 3 the discriminant test IsSquare (−3 : ZMod p) gives two factors of size p in the split case and one of size p² in the inert case. Thus the product of sizes over p is p in either ramified case and p² otherwise. The natural quotient K is exact because it is the kernel size of the surjective coefficient reduction. A field of size q contributes q(q−b), with b equal to 1 or 2. [Ring and permutation definitions](https://arxiv.org/pdf/2608.09136v2#page=3) · [Proposition 22 and its proof, pp. 6–7](https://arxiv.org/pdf/2608.09136v2#page=6)",
+          "hypotheses": "The universal natural-number binder with 2 < n has exactly the same instances as the paper’s integer moduli n > 2. It admits primes, prime powers and mixed composite moduli. The sole modulus hypothesis is 2 < n. Exact degree and bijectivity define the objects counted. There is no assumption on primality, squarefreeness, or the leading coefficient being a unit.",
+          "reviewer": "site-review-T2O7lcMsKBGxEqycxPnQ0oNKOEqWEdnh3PFWVerVGtE",
+          "scope": "The paper asks for a formula or relation for the two exact cubic counts. The registered conjunction gives an explicit total for each of them throughout the full range. The source citation’s open-as-of role refers to the state recorded in the dated original. The two fixed prior-solution references together cover the full registered conclusion. The issue and the consolidation commit document proposal and implementation credit. [Original question](https://arxiv.org/pdf/2608.09136v2#page=8) · [Permutation count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L394-L412) · [Complete count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L416-L434)",
+          "source_statement": "“Open Question: Find a formula or a relation between cubic permutation and complete permutation polynomials over T-quaternion ring SZn for n > 2.” [A. Telveenus, arXiv:2608.09136v2, §4, printed p. 8](https://arxiv.org/pdf/2608.09136v2#page=8)"
+        },
+        "dependencies": "The target imports Mathlib and defines its ring and weights locally. In the fixed Trureturing Counts.lean, Kernels.residueCard and PrimePowerCounts.residueWeight have the same bodies. permutationContribution and completeContribution specialize the latter at 1 and 2. The declarations cubic_permutation_card and cubic_complete_card use the same modulus hypothesis, quadratic ring model, subtypes and factors. [Residue size](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L61-L65) · [Weights](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L167-L177) · [Contributions](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L334-L340) · [Permutation count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L394-L412) · [Complete count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L416-L434)",
+        "domains": "The modulus is a natural number greater than two, p runs over distinct prime factors, f ranges over formal polynomials in one indeterminate over the full coordinate ring, and evaluation acts on that ring. Counts, kernel sizes, products and factors are natural numbers.",
+        "evidence": {
+          "audit_sha256": "50265eb25ec33138e4a0f7215a3dd4ccc31db139d82b1267d73355c27de9a3d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "64971d3fd31674c30707d6a3ce2397cbfc68d547a5ef69e2173157ede2462245"
+        },
+        "nonvacuity": "Direct enumeration in the coordinate ring gave ordinary and complete totals (810, 162) at n = 3, (7168, 0) at n = 4 and (28512, 0) at n = 6. At the inert prime 5 and split prime 7 both totals were zero. Enumeration fixed D = 0 and multiplied by n² using translation.",
+        "preparer": "site-publication-bd4d0b5c5aa654c31341e173bd7a79c632438b84",
+        "reviewer": "site-review-T2O7lcMsKBGxEqycxPnQ0oNKOEqWEdnh3PFWVerVGtE",
+        "source_sha256": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231",
+        "target_digest": "bff4ea7d85a90be5a5157582bc08cecef44820dff741a29cf3d0ec2d06b3c83d"
+      },
+      "source": {
+        "authors": [
+          "A. Telveenus"
+        ],
+        "locator": "Section 4, printed page 8, the paragraph labeled Open Question in arXiv version 2.",
+        "path": "README.md",
+        "prior_credit": "A. Telveenus posed the question in the paper. ElonSG authored Trureturing proposal issue 44463. Loning consolidated the Lean count proofs in Trureturing. The two prior-solution references identify the separate declarations for the permutation and complete permutation counts.",
+        "revision": "bd4d0b5c5aa654c31341e173bd7a79c632438b84",
+        "sha256": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231"
+      },
+      "state": "ready",
+      "target_digest": "bff4ea7d85a90be5a5157582bc08cecef44820dff741a29cf3d0ec2d06b3c83d"
     }
   }
 }

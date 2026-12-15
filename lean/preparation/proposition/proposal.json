@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any integer with $n>2$.",
+      "id": "moduli",
+      "lean_fragment": "  ∀ n : ℕ, 2 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The T-quaternion ring is $R_n=(\\mathbb Z/n\\mathbb Z)[t]/(t^2+3)$, where $t$ represents $i+j+k$.",
+      "id": "coordinate-ring",
+      "lean_fragment": "abbrev telveenusRing (n : ℕ) := QuadraticAlgebra (R := ZMod n) (-3) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the multiset $(q_i)_i$ of residue field sizes using the distinct primes $p\\mid n$. For $p=2$ or $p=3$ include one copy of $p$. For any other $p$, include two copies of $p$ if $-3$ is a square in $\\mathbb F_p$, and one copy of $p^2$ otherwise. Set $K=n^2/\\prod_i q_i$, and set $\\eta=2$ if $3\\mid n$ and $\\eta=1$ otherwise.",
+      "id": "residue-factors",
+      "lean_fragment": "/-- Product of the residue field sizes above a prime. -/\ndef telveenusResidueCard (p : ℕ) : ℕ :=\n  if p = 2 ∨ p = 3 then p else p * p\n\n/-- Product of the residue field weights above a prime, with `b` forbidden slopes. -/\nnoncomputable def telveenusResidueWeight (p b : ℕ) : ℕ := by\n  classical\n  exact\n    if p = 2 ∨ p = 3 then p * (p - b)\n    else if IsSquare (-3 : ZMod p) then (p * (p - b)) ^ 2\n    else p ^ 2 * (p ^ 2 - b)\n\n/-- The two total counts in Telveenus's cubic question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    let K := n ^ 2 / (∏ p : n.primeFactors, telveenusResidueCard p)\n    let η : ℕ := if 3 ∣ n then 2 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_{\\mathrm{perm}}(n) &= K^3(\\eta K-1)\\prod_i q_i(q_i-1),\\\\",
+      "id": "permutation-count",
+      "lean_fragment": "    (Nat.card {f : Polynomial (telveenusRing n) //\n        f.natDegree = 3 ∧ Function.Bijective f.eval} =\n      K ^ 3 * (η * K - 1) * (∏ p : n.primeFactors, telveenusResidueWeight p 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_{\\mathrm{complete}}(n) &= K^3(K-1)\\prod_i q_i(q_i-2).",
+      "id": "complete-count",
+      "lean_fragment": "    (Nat.card {f : Polynomial (telveenusRing n) //\n        f.natDegree = 3 ∧ Function.Bijective f.eval ∧\n          Function.Bijective (f + Polynomial.X).eval} =\n      K ^ 3 * (K - 1) * (∏ p : n.primeFactors, telveenusResidueWeight p 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count formal polynomials $f=AX^3+BX^2+CX+D$ over $R_n$ with $A\\ne0$. Each admissible choice of the four coefficients contributes once, with all choices of $D$ included. Write $N_{\\mathrm{perm}}(n)$ for the count for which $f$ induces a bijection of $R_n$, and $N_{\\mathrm{complete}}(n)$ for the count for which both $f$ and $f+X$ induce bijections.",
+      "id": "formal-polynomials",
+      "lean_fragment": "    (Nat.card {f : Polynomial (telveenusRing n) //\n        f.natDegree = 3 ∧ Function.Bijective f.eval} =\n      K ^ 3 * (η * K - 1) * (∏ p : n.primeFactors, telveenusResidueWeight p 1)) ∧\n    (Nat.card {f : Polynomial (telveenusRing n) //\n        f.natDegree = 3 ∧ Function.Bijective f.eval ∧\n          Function.Bijective (f + Polynomial.X).eval} =\n      K ^ 3 * (K - 1) * (∏ p : n.primeFactors, telveenusResidueWeight p 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd4d0b5c5aa654c31341e173bd7a79c632438b84",
+  "reading": {
+    "en": {
+      "contribution": "The target states both exact totals as one proposition. The formulas use the residue field sizes and the coefficient reduction kernel. They count polynomials of exact degree three and include every admissible constant term.",
+      "credit": "A. Telveenus posed the question in arXiv:2608.09136v2, §4, printed p. 8, dated 11 August 2026. ElonSG authored Trureturing issue 44463 proposing both formulas. Loning consolidated the Lean count proofs at commit 795f2f9e250ff7ac331a2ed927979733cf689756. The two prior-solution references point to the separate fixed declarations for the two conjuncts. [Original question](https://arxiv.org/pdf/2608.09136v2#page=8) · [Proposal](https://github.com/the-omega-institute/trureturing/issues/44463) · [Consolidation](https://github.com/the-omega-institute/trureturing/commit/795f2f9e250ff7ac331a2ed927979733cf689756) · [Permutation count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L394-L412) · [Complete count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L416-L434)",
+      "motivation": "Telveenus asks for the counts of cubic permutation and complete permutation polynomials on the T-quaternion ring for every modulus greater than two. The answer has to account for ramified primes and for polynomials whose cubic coefficient vanishes in some Chinese remainder components. [Original question](https://arxiv.org/pdf/2608.09136v2#page=8)",
+      "statement": "For every modulus in the stated range, prove the two total count formulas.\n\n$$\n\\begin{aligned}\nN_{\\mathrm{perm}}(n) &= K^3(\\eta K-1)\\prod_i q_i(q_i-1),\\\\\nN_{\\mathrm{complete}}(n) &= K^3(K-1)\\prod_i q_i(q_i-2).\n\\end{aligned}\n$$",
+      "title": "Telveenus’s cubic permutation and complete permutation polynomial counts"
+    },
+    "zh": {
+      "contribution": "目标在一个命题中给出两个精确总数。公式由剩余域的大小和系数约化映射的核大小决定，计数对象为恰好三次的形式多项式，且计入所有符合条件的常数项。",
+      "credit": "A. Telveenus 在 2026 年 8 月 11 日发布的 arXiv:2608.09136v2 第 4 节印刷页第 8 页提出问题。ElonSG 在 Trureturing 第 44463 号议题提出两个公式，Loning 整合两项 Lean 证明。两条既有解答引文分别对应置换计数和完全置换计数。 [原文问题](https://arxiv.org/pdf/2608.09136v2#page=8) · [提案](https://github.com/the-omega-institute/trureturing/issues/44463) · [整合提交](https://github.com/the-omega-institute/trureturing/commit/795f2f9e250ff7ac331a2ed927979733cf689756) · [置换计数](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L394-L412) · [完全置换计数](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L416-L434)",
+      "motivation": "Telveenus 问的是模数大于二时，T-四元数环上的三次置换多项式与完全置换多项式如何计数。计算需涵盖分歧素数，也需处理三次项系数在部分中国剩余分量中为零的情形。 [原文问题](https://arxiv.org/pdf/2608.09136v2#page=8)",
+      "statement": "证明在所述范围内，对每个模数，下列两个总数公式均成立。\n\n$$\n\\begin{aligned}\nN_{\\mathrm{perm}}(n) &= K^3(\\eta K-1)\\prod_i q_i(q_i-1),\\\\\nN_{\\mathrm{complete}}(n) &= K^3(K-1)\\prod_i q_i(q_i-2).\n\\end{aligned}\n$$",
+      "title": "Telveenus 的三次置换多项式与完全置换多项式的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-104800-DCDC-TelveenusCubicPermutationAndCompletePermutationCounts",
+  "review_scope": {
+    "boundary_cases": "n = 2 is excluded by the paper’s range. At any allowed even modulus the complete weight at 2 is zero. With K = 1, neither 2 nor 3 divides n and both exact-cubic counts vanish.",
+    "correspondence": {
+      "conclusion": "The ordinary count is K³(ηK−1)∏ᵢ qᵢ(qᵢ−1), with η = 2 when 3 divides n and 1 otherwise. The complete count is K³(K−1)∏ᵢ qᵢ(qᵢ−2). The Lean target requires both equalities at every allowed n.",
+      "correspondence": "README.md gives the English source statement and assumptions. The English and Chinese formulas in the publication request and administrative content agree, including the degree restriction, all constant terms, both bijectivity criteria and the residue field multiplicities. The submitted Lean text equals the frozen file, its SHA-256 agrees with the registered digest, and the source revision in review-context.json agrees with the pinned URLs.",
+      "definitions": "The scalar and t coordinates of QuadraticAlgebra over ZMod n have product (w,a)(v,b) = (wv−3ab,wb+av). In the paper t = i+j+k and t² = −3 by cancellation of the quaternion cross terms. For f = AX³ + BX² + CX + D, natural degree three holds exactly when A ≠ 0. The polynomial subtype counts distinct formal polynomials by their coefficient tuples. Each D contributes independently since adding a constant translates both evaluated maps. Each distinct prime p contributes one residue field of size p at 2 or 3. For p > 3 the discriminant test IsSquare (−3 : ZMod p) gives two factors of size p in the split case and one of size p² in the inert case. Thus the product of sizes over p is p in either ramified case and p² otherwise. The natural quotient K is exact because it is the kernel size of the surjective coefficient reduction. A field of size q contributes q(q−b), with b equal to 1 or 2. [Ring and permutation definitions](https://arxiv.org/pdf/2608.09136v2#page=3) · [Proposition 22 and its proof, pp. 6–7](https://arxiv.org/pdf/2608.09136v2#page=6)",
+      "hypotheses": "The universal natural-number binder with 2 < n has exactly the same instances as the paper’s integer moduli n > 2. It admits primes, prime powers and mixed composite moduli. The sole modulus hypothesis is 2 < n. Exact degree and bijectivity define the objects counted. There is no assumption on primality, squarefreeness, or the leading coefficient being a unit.",
+      "reviewer": "site-review-T2O7lcMsKBGxEqycxPnQ0oNKOEqWEdnh3PFWVerVGtE",
+      "scope": "The paper asks for a formula or relation for the two exact cubic counts. The registered conjunction gives an explicit total for each of them throughout the full range. The source citation’s open-as-of role refers to the state recorded in the dated original. The two fixed prior-solution references together cover the full registered conclusion. The issue and the consolidation commit document proposal and implementation credit. [Original question](https://arxiv.org/pdf/2608.09136v2#page=8) · [Permutation count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L394-L412) · [Complete count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L416-L434)",
+      "source_statement": "“Open Question: Find a formula or a relation between cubic permutation and complete permutation polynomials over T-quaternion ring SZn for n > 2.” [A. Telveenus, arXiv:2608.09136v2, §4, printed p. 8](https://arxiv.org/pdf/2608.09136v2#page=8)"
+    },
+    "dependencies": "The target imports Mathlib and defines its ring and weights locally. In the fixed Trureturing Counts.lean, Kernels.residueCard and PrimePowerCounts.residueWeight have the same bodies. permutationContribution and completeContribution specialize the latter at 1 and 2. The declarations cubic_permutation_card and cubic_complete_card use the same modulus hypothesis, quadratic ring model, subtypes and factors. [Residue size](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L61-L65) · [Weights](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L167-L177) · [Contributions](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L334-L340) · [Permutation count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L394-L412) · [Complete count](https://github.com/the-omega-institute/trureturing/blob/5c622ead9d0188279e054c5b89e81fedfe101f9c/D5/S3/Algebra/FiniteRings/Telveenus/Counts.lean#L416-L434)",
+    "domains": "The modulus is a natural number greater than two, p runs over distinct prime factors, f ranges over formal polynomials in one indeterminate over the full coordinate ring, and evaluation acts on that ring. Counts, kernel sizes, products and factors are natural numbers.",
+    "nonvacuity": "Direct enumeration in the coordinate ring gave ordinary and complete totals (810, 162) at n = 3, (7168, 0) at n = 4 and (28512, 0) at n = 6. At the inert prime 5 and split prime 7 both totals were zero. Enumeration fixed D = 0 and multiplied by n² using translation.",
+    "preparer": "site-publication-bd4d0b5c5aa654c31341e173bd7a79c632438b84",
+    "reviewer": "site-review-T2O7lcMsKBGxEqycxPnQ0oNKOEqWEdnh3PFWVerVGtE",
+    "source_sha256": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231",
+    "target_digest": "bff4ea7d85a90be5a5157582bc08cecef44820dff741a29cf3d0ec2d06b3c83d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Telveenus"
+    ],
+    "locator": "Section 4, printed page 8, the paragraph labeled Open Question in arXiv version 2.",
+    "path": "README.md",
+    "prior_credit": "A. Telveenus posed the question in the paper. ElonSG authored Trureturing proposal issue 44463. Loning consolidated the Lean count proofs in Trureturing. The two prior-solution references identify the separate declarations for the permutation and complete permutation counts.",
+    "revision": "bd4d0b5c5aa654c31341e173bd7a79c632438b84",
+    "sha256": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231"
+  },
+  "source_digest": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231",
+  "sources": {
+    "README.md": {
+      "sha256": "c477797d0d47f0dae91859569e921b4a1db02737204997209b3a81718bc87231"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The two coordinates represent the scalar part and the coefficient of the\nsum of the three quaternion generators, whose square is minus three. -/\nabbrev telveenusRing (n : ℕ) := QuadraticAlgebra (R := ZMod n) (-3) 0\n\n/-- Product of the residue field sizes above a prime. -/\ndef telveenusResidueCard (p : ℕ) : ℕ :=\n  if p = 2 ∨ p = 3 then p else p * p\n\n/-- Product of the residue field weights above a prime, with `b` forbidden slopes. -/\nnoncomputable def telveenusResidueWeight (p b : ℕ) : ℕ := by\n  classical\n  exact\n    if p = 2 ∨ p = 3 then p * (p - b)\n    else if IsSquare (-3 : ZMod p) then (p * (p - b)) ^ 2\n    else p ^ 2 * (p ^ 2 - b)\n\n/-- The two total counts in Telveenus's cubic question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    let K := n ^ 2 / (∏ p : n.primeFactors, telveenusResidueCard p)\n    let η : ℕ := if 3 ∣ n then 2 else 1\n    (Nat.card {f : Polynomial (telveenusRing n) //\n        f.natDegree = 3 ∧ Function.Bijective f.eval} =\n      K ^ 3 * (η * K - 1) * (∏ p : n.primeFactors, telveenusResidueWeight p 1)) ∧\n    (Nat.card {f : Polynomial (telveenusRing n) //\n        f.natDegree = 3 ∧ Function.Bijective f.eval ∧\n          Function.Bijective (f + Polynomial.X).eval} =\n      K ^ 3 * (K - 1) * (∏ p : n.primeFactors, telveenusResidueWeight p 2))\n",
+    "state": "preparing",
+    "target_digest": "bff4ea7d85a90be5a5157582bc08cecef44820dff741a29cf3d0ec2d06b3c83d"
+  },
+  "target_id": "proposition"
+}
